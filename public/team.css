@@ -1,54 +1,86 @@
-/* Team Side Styling */
+/* 1. CONTAINER */
 .team-container {
-    padding: 100px 50px;
-    max-width: 1200px;
+    padding: 60px 20px;
+    max-width: 1000px;
     margin: 0 auto;
+    text-align: center; /* Sentrerer alt innhold som standard */
 }
 
-.team-layout {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 100px; /* Mellomrom mellom liste og tekst */
+/* 2. OVERSKRIFT */
+.serif-italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 60px;       /* Stor på Mac */
+    margin-bottom: 80px;   /* Garantert luft til bilde */
 }
 
-.board-list {
-    flex: 1;
+/* 3. BILDE-SEKSJON */
+.board-image-wrapper {
+    display: block;
+    width: 100%;             /* Beholderen tar hele bredden */
+    text-align: center;      /* Ekstra sikkerhet for sentrering */
+    margin-bottom: 80px;     /* Luft ned til teksten */
 }
 
-.board-list h2 {
-    font-size: 50px;
-    margin-bottom: 50px;
+.team-photo {
+    width: 600px;            /* Her setter du den faste størrelsen for Mac */
+    max-width: 90%;          /* Gjør at den aldri blir bredere enn skjermen på mobil */
+    height: auto;
+    display: block;
+    margin: 0 auto;          /* DETTE sentrerer selve bildet */
+}
+
+/* 4. TEKST-SEKSJON */
+.team-description {
+    max-width: 600px;         /* Hindrer at teksten blir for bred og uleselig */
+    margin: 0 auto 100px auto;
+}
+
+.team-description p {
+    font-size: 18px;          /* Standard størrelse Mac */
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* 5. MEDLEMSLISTE (Navnene) */
+.members-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;         /* Listen skal være venstrestilt inni den sentrerte boksen */
 }
 
 .member {
     display: flex;
     justify-content: space-between;
-    border-bottom: 1px solid #eee; /* Lys linje mellom medlemmene */
-    padding: 15px 0;
-    font-size: 14px;
-    letter-spacing: 1px;
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
 }
 
-.role {
-    font-weight: 600;
-    text-transform: uppercase;
-    color: #000;
-}
+/* 5. MOBIL-TILPASNING (Her skjer magien for telefon) */
 
-.name {
-    color: #666;
-}
+@media (max-width: 768px) {
+    
+    .serif-italic {
+        font-size: 32px;
+        /* Ekstra mye luft på mobil for å unngå krasj */
+        margin-top: 30px !important;
+        margin-bottom: 50px !important; 
+    }
 
-.team-description {
-    flex: 1;
-    margin-top: 100px; /* Justerer teksten litt ned for å matche looken */
-}
+    .board-image-wrapper {
+        margin-bottom: 60px !important; /* Øker avstanden mellom bilde og tekst */
+    }
 
-.team-description p {
-    font-size: 18px;
-    font-weight: 300;
-    line-height: 1.8;
-    margin-bottom: 30px;
-    color: #333;
+    .team-photo {
+        /* På mobil vil vi at bildet skal skalere, men ikke bli for stort */
+        width: 85% !important; 
+        max-width: 300px;
+    }
+
+    .team-description p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
 }

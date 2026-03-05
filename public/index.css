@@ -1,3 +1,4 @@
+/* 1. GRUNNLEGGENDE OPPSETT */
 * {
     margin: 0;
     padding: 0;
@@ -9,35 +10,57 @@ body {
     color: #000;
     font-family: 'Inter', sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
-/* Navigasjon */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 2. NAVIGASJON */
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 30px 50px;
-    font-size: 12px;
-    letter-spacing: 2px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+.nav-right {
+    justify-content: flex-end;
 }
 
 .nav-left a, .nav-right a {
     text-decoration: none;
     color: #000;
-    margin: 0 15px;
+    white-space: nowrap;
 }
 
-.nav-logo h1 {
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: 4px;
+.nav-logo {
+    flex: 0 0 auto;
+    text-align: center;
+    padding: 0 20px;
 }
 
-/* Hero Seksjon */
+.main-logo {
+    height: 70px;
+    width: auto;
+}
+
+/* 3. HERO SEKSJON */
 .hero {
     text-align: center;
-    padding: 100px 20px;
-    max-width: 800px;
+    padding: 80px 20px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -48,16 +71,17 @@ body {
 .serif-italic {
     font-family: 'Playfair Display', serif;
     font-style: italic;
-    font-size: 80px;
+    font-size: clamp(40px, 8vw, 80px);
     font-weight: 400;
-    margin-bottom: -30px; /* Drar teksten tettere sammen som på bildet */
+    margin-bottom: -15px;
 }
 
 .sans-bold {
-    font-size: 70px;
+    font-size: clamp(35px, 7vw, 70px);
     font-weight: 600;
     letter-spacing: 5px;
     text-transform: uppercase;
+    line-height: 1;
 }
 
 .intro-text {
@@ -68,32 +92,31 @@ body {
     font-weight: 300;
 }
 
-/* Bilde-grid som i bunnen av skjermbildet ditt */
+/* 4. BILDE-GRID (Desktop: 4 på rad) */
 .image-grid {
     display: flex;
-    gap: 10px;
-    padding: 0 10px;
+    flex-wrap: wrap; /* Viktig for å kunne knekke linjen på mobil */
+    gap: 15px;
+    padding: 20px;
     margin-top: 50px;
 }
 
 .img-placeholder {
-    flex: 1;
-    height: 400px;
-    background-color: #f5f5f5; /* Lys grå før du legger inn bilder */
-    transition: 0.3s;
+    flex: 1 1 calc(25% - 15px); /* Standard 4 kolonner på desktop */
+    min-width: 200px;
 }
 
-.img-placeholder:hover {
-    filter: brightness(0.9);
+.img-placeholder img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
 }
 
-
-/* Footer Styling */
+/* 5. FOOTER (Desktop) */
 .site-footer {
     background-color: #fff;
-    padding: 100px 50px 40px 50px; /* Mye luft på toppen som i bildet */
-    border-top: 1px solid #f0f0f0; /* En veldig svak linje for å skille fra innhold */
-    font-family: 'Inter', sans-serif;
+    padding: 80px 50px 40px 50px;
+    border-top: 1px solid #f0f0f0;
 }
 
 .footer-container {
@@ -108,20 +131,13 @@ body {
     flex: 1;
 }
 
-.footer-logo {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
 .footer-links, .footer-contact {
     list-style: none;
     padding: 0;
 }
 
 .footer-links li, .footer-contact li {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .footer-links a, .footer-contact a {
@@ -129,37 +145,68 @@ body {
     color: #000;
     font-size: 13px;
     letter-spacing: 1px;
-    font-weight: 400;
-    transition: opacity 0.3s;
 }
 
-.footer-links a:hover, .footer-contact a:hover {
-    opacity: 0.5;
-}
-
-/* Høyre kolonne med adresse og copyright */
 .footer-right p {
     font-size: 13px;
-    line-height: 1.6;
-    color: #000;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
 }
 
 .copyright {
-    margin-top: 60px;
-    font-size: 12px;
-    color: #000;
+    font-size: 11px;
+    margin-top: 40px;
     text-align: right;
 }
 
-/* Responsivitet for mobil */
+/* 6. MOBIL-TILPASNING (Under 768px) */
 @media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .nav-left, .nav-right {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    /* 2x2 GRID FIX */
+    .image-grid {
+        gap: 10px; /* Litt mindre mellomrom på mobil */
+        padding: 10px;
+    }
+
+    .img-placeholder {
+        flex: 1 1 calc(50% - 10px); /* Setter bredden til 50% minus gap */
+    }
+
+    .img-placeholder img {
+        height: 250px; /* Lavere høyde i 2x2 format så det ser ryddig ut */
+    }
+
+    /* FOOTER MOBIL-FIX (Sentrerer alt) */
     .footer-container {
         flex-direction: column;
+        align-items: center;
+        text-align: center;
         gap: 40px;
     }
+
+    .footer-col {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-right {
+        text-align: center;
+    }
+
     .copyright {
-        text-align: left;
+        text-align: center;
         margin-top: 20px;
     }
 }
