@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fff;
+    color: #000;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+/* Navigasjon */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.nav-left a, .nav-right a {
+    text-decoration: none;
+    color: #000;
+    margin: 0 15px;
+}
+
+.nav-logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+/* Hero Seksjon */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-text {
+    margin-bottom: 40px;
+}
+
+.serif-italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 80px;
+    font-weight: 400;
+    margin-bottom: -30px; /* Drar teksten tettere sammen som på bildet */
+}
+
+.sans-bold {
+    font-size: 70px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.intro-text {
+    font-size: 16px;
+    color: #333;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* Bilde-grid som i bunnen av skjermbildet ditt */
+.image-grid {
+    display: flex;
+    gap: 10px;
+    padding: 0 10px;
+    margin-top: 50px;
+}
+
+.img-placeholder {
+    flex: 1;
+    height: 400px;
+    background-color: #f5f5f5; /* Lys grå før du legger inn bilder */
+    transition: 0.3s;
+}
+
+.img-placeholder:hover {
+    filter: brightness(0.9);
+}
+
+
+/* Footer Styling */
+.site-footer {
+    background-color: #fff;
+    padding: 100px 50px 40px 50px; /* Mye luft på toppen som i bildet */
+    border-top: 1px solid #f0f0f0; /* En veldig svak linje for å skille fra innhold */
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-logo {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.footer-links, .footer-contact {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li, .footer-contact li {
+    margin-bottom: 12px;
+}
+
+.footer-links a, .footer-contact a {
+    text-decoration: none;
+    color: #000;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 400;
+    transition: opacity 0.3s;
+}
+
+.footer-links a:hover, .footer-contact a:hover {
+    opacity: 0.5;
+}
+
+/* Høyre kolonne med adresse og copyright */
+.footer-right p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #000;
+    margin-bottom: 40px;
+}
+
+.copyright {
+    margin-top: 60px;
+    font-size: 12px;
+    color: #000;
+    text-align: right;
+}
+
+/* Responsivitet for mobil */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .copyright {
+        text-align: left;
+        margin-top: 20px;
+    }
+}
